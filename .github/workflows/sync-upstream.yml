@@ -1,0 +1,37 @@
+name: Sync upstream repository
+
+on:
+  schedule:
+    - cron: "0 19 * * *" # 03:00 Beijing time (UTC+8)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out target repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge upstream main
+        run: |
+          git remote add upstream https://github.com/wokaotianshi123/config.git
+          git fetch upstream main
+          git merge --no-edit upstream/main
+
+      - name: Push synced main
+        run: git push origin HEAD:main
