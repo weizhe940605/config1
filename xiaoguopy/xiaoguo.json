@@ -217,6 +217,10 @@
       "url": ".\\fanhaozy.py"
     },
     {
+      "name": "fanhua",
+      "url": ".\\fanhua.py"
+    },
+    {
       "name": "feifanzy",
       "url": ".\\feifanzy.py"
     },
